@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voluntra - Volunteer Nusantara</title>
+  
+  <!-- Memuat CDN CSS Bootstrap 5 & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-dark: #0f172a;
+      --primary-blue: #1e3a8a;
+      --accent-teal: #0d9488;
+      --accent-indigo: #4f46e5;
+      --twilight-bg: linear-gradient(135deg, #090d16 0%, #111827 35%, #1e1b4b 70%, #311042 100%);
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.12);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      min-height: 100vh;
+      margin: 0;
+      color: #334155;
+    }
+
+    .hidden-view {
+      display: none !important;
+    }
+
+    .auth-page-wrapper {
+      background: var(--twilight-bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-page-wrapper::before {
+      content: '';
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, transparent 70%);
+      top: -5%;
+      left: 10%;
+      z-index: 0;
+    }
+
+    .auth-page-wrapper::after {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.15) 0%, transparent 70%);
+      bottom: -10%;
+      right: 5%;
+      z-index: 0;
+    }
+
+    .glass-card-container {
+      background: var(--glass-bg);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 40px;
+      width: 100%;
+      max-width: 460px;
+      color: #ffffff;
+      box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
+      z-index: 1;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .voluntra-brand-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .logo-hands-svg {
+      width: 75px;
+      height: 75px;
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.95;
+    }
+
+    .brand-text-serif {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      margin-top: 10px;
+      margin-bottom: 2px;
+    }
+
+    .brand-flourish {
+      width: 140px;
+      height: 12px;
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.4);
+      stroke-width: 1.2;
+    }
+
+    .form-label-custom {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .input-field-custom {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      color: #ffffff !important;
+      padding: 12px 16px;
+      font-size: 15px;
+      transition: all 0.25s ease;
+    }
+
+    .input-field-custom:focus {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+    }
+
+    .input-field-custom::placeholder {
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-capsule-white {
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 20px;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+      transition: all 0.2s ease;
+    }
+
+    .btn-capsule-white:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(255, 255, 255, 0.25);
+    }
+
+    .auth-footer-link {
+      color: #38bdf8;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .auth-footer-link:hover {
+      color: #7dd3fc;
+      text-decoration: underline;
+    }
+
+    .navbar-voluntra {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 15px 0;
+    }
+
+    .navbar-brand-custom {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary-blue) !important;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link-custom {
+      font-size: 14px;
+      font-weight: 600;
+      color: #475569 !important;
+      padding: 8px 18px !important;
+      border-radius: 20px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-link-custom.active, .nav-link-custom:hover {
+      color: var(--primary-blue) !important;
+      background: rgba(30, 58, 138, 0.06);
+    }
+
+    .hero-panel {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.92) 0%, rgba(13, 148, 136, 0.88) 100%), 
+                  url('https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      color: #ffffff;
+      padding: 90px 0;
+      border-radius: 0 0 32px 32px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+
+    .event-card-wrapper {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .event-card-wrapper:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+      border-color: rgba(13, 148, 136, 0.25);
+    }
+
+    .badge-teal-light {
+      background-color: rgba(13, 148, 136, 0.08);
+      color: var(--accent-teal);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .info-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .info-value {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .admin-bar {
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 10px 0;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .admin-card-stats {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02);
+      transition: transform 0.2s ease;
+    }
+
+    .admin-card-stats:hover {
+      transform: scale(1.02);
+    }
+
+    .admin-badge-status {
+      font-weight: 700;
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 12px;
+    }
+
+    .bg-pending { background-color: #fef3c7; color: #d97706; }
+    .bg-approved { background-color: #d1fae5; color: #059669; }
+    .bg-rejected { background-color: #fee2e2; color: #dc2626; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== VIEW 1: PORTAL AUTH (LOGIN / REGISTER) ==================== -->
+  <div id="authContainer" class="auth-page-wrapper">
+    
+    <!-- CARD LOGIN -->
+    <div id="loginFormCard" class="glass-card-container">
+      <div class="voluntra-brand-logo">
+        <svg class="logo-hands-svg" viewBox="0 0 100 100">
+          <path d="M 40,75 C 33,70 28,60 28,50 C 28,42 34,35 40,35 C 42,35 44,38 42,42 C 38,48 38,55 42,62 Z" />
+          <path d="M 60,75 C 67,70 72,60 72,50 C 72,42 66,35 60,35 C 58,35 56,38 58,42 C 62,48 62,55 58,62 Z" />
+          <path d="M 50,55 C 45,46 50,33 50,33 C 50,33 55,46 50,55 Z" fill="#38bdf8" stroke="none" />
+          <path d="M 44,50 C 40,44 45,38 45,38 C 45,38 49,45 44,50 Z" fill="#0d9488" stroke="none" />
+          <path d="M 56,50 C 60,44 55,38 55,38 C 55,38 51,45 56,50 Z" fill="#0d9488" stroke="none" />
+        </svg>
+        <div class="brand-text-serif">Voluntra</div>
+        <svg class="brand-flourish" viewBox="0 0 100 10">
+          <path d="M 10,5 Q 30,1 50,5 T 90,5" />
+          <circle cx="50" cy="5" r="2" fill="rgba(255,255,255,0.7)"/>
+        </svg>
+        <p class="text-white-50 small mt-2">Masuk untuk melihat daftar program pengabdian</p>
+      </div>
+
+      <div id="loginAlert"></div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="mb-3">
+          <label class="form-label-custom">Alamat Email</label>
+          <input type="email" id="loginEmail" class="form-control input-field-custom" placeholder="contoh@voluntra.com" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label-custom">Password</label>
+          <input type="password" id="loginPassword" class="form-control input-field-custom" placeholder="••••••••" required>
+        </div>
+        
+        <button type="submit" class="btn btn-capsule-white mb-4" id="btnLoginSpinner">Masuk Sekarang</button>
+        
+        <div class="text-center small">
+          <span class="text-white-50">Belum memiliki akun?</span> 
+          <a href="#" class="auth-footer-link" onclick="toggleAuthView('register')">Daftar Akun Baru</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- CARD REGISTER -->
+    <div id="registerFormCard" class="glass-card-container hidden-view">
+      <div class="voluntra-brand-logo">
+        <div class="brand-text-serif">Daftar Voluntra</div>
+        <p class="text-white-50 small mt-1">Buat akun untuk memulai kontribusi bagi bangsa</p>
+      </div>
+
+      <div id="registerAlert"></div>
+
+      <form onsubmit="handleRegister(event)">
+        <div class="mb-2">
+          <label class="form-label-custom">Alamat Email</label>
+          <input type="email" id="regEmail" class="form-control input-field-custom" placeholder="name@example.com" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label-custom">Custom Password</label>
+          <input type="password" id="regPassword" class="form-control input-field-custom" placeholder="Min. 6 Karakter" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label-custom">Custom Lokasi Domisili</label>
+          <input type="text" id="regLocation" class="form-control input-field-custom" placeholder="Contoh: Bantul, Yogyakarta" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label-custom">Custom Nomor Telepon</label>
+          <input type="tel" id="regPhone" class="form-control input-field-custom" placeholder="Contoh: 081234567890" required>
+        </div>
+
+        <button type="submit" class="btn btn-capsule-white mb-4" id="btnRegisterSpinner">Buat Akun Baru</button>
+        
+        <div class="text-center small">
+          <span class="text-white-50">Sudah memiliki akun?</span> 
+          <a href="#" class="auth-footer-link" onclick="toggleAuthView('login')">Masuk di Sini</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ==================== VIEW 2: PORTAL USER DASHBOARD ==================== -->
+  <div id="mainDashboard" class="hidden-view">
+    
+    <nav class="navbar navbar-expand-lg navbar-voluntra sticky-top">
+      <div class="container">
+        <a class="navbar-brand-custom text-decoration-none" href="#" onclick="switchMenu('home')">
+          <svg style="width:34px; height:34px; fill:none; stroke:#1e3a8a; stroke-width:3;" viewBox="0 0 100 100">
+            <path d="M 40,75 C 33,70 28,60 28,50 C 28,42 34,35 40,35 M 60,75 C 67,70 72,60 72,50 C 72,42 66,35 60,35" />
+            <path d="M 50,52 C 46,45 50,30 50,30 C 50,30 54,45 50,52 Z" fill="#0d9488" stroke="none"/>
+          </svg>
+          Voluntra
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav gap-2 mt-3 mt-lg-0">
+            <li class="nav-item"><a class="nav-link nav-link-custom active" id="nav-home" href="#" onclick="switchMenu('home')">Home</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" id="nav-events" href="#" onclick="switchMenu('events')">Volunteer Nusantara Events</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" id="nav-my-applications" href="#" onclick="switchMenu('my-applications')">Status Pendaftaran Saya</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" id="nav-about" href="#" onclick="switchMenu('about')">About Us</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom text-danger" href="#" onclick="handleLogout()"><i class="bi bi-box-arrow-right"></i> Keluar</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- SECTION USER A: HOME -->
+    <div id="section-home" class="container-fluid px-0 section-content">
+      <div class="hero-panel text-center">
+        <div class="container py-4">
+          <h1 class="display-4 fw-bold mb-3" style="font-family: 'Playfair Display', serif;">Aksi Nyata Pemuda Nusantara</h1>
+          <p class="lead text-white-50 max-w-2xl mx-auto mb-4" style="max-width: 650px;">Temukan wadah pengabdian sosial terbaik dan salurkan energi kebaikanmu untuk kemajuan bangsa Indonesia bersama Voluntra.</p>
+          <button class="btn btn-light btn-lg px-4 py-3 fw-bold text-primary rounded-pill shadow-sm" onclick="switchMenu('events')">Cari Lowongan Event</button>
+        </div>
+      </div>
+      
+      <div class="container my-5 py-4">
+        <h3 class="fw-bold mb-5 text-center text-dark" style="font-family: 'Playfair Display', serif;">Benefit Bergabung Bersama Kami</h3>
+        <div class="row g-4 text-center">
+          <div class="col-md-4">
+            <div class="p-4 bg-white rounded-4 border border-light h-100 shadow-sm">
+              <i class="bi bi-patch-check text-primary display-5 mb-3 d-block"></i>
+              <h5 class="fw-bold mb-2">Terpercaya & Sah</h5>
+              <p class="text-muted small m-0">Semua aksi kerelawanan yang terdaftar melewati proses verifikasi ketat.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-4 bg-white rounded-4 border border-light h-100 shadow-sm">
+              <i class="bi bi-award-fill text-success display-5 mb-3 d-block"></i>
+              <h5 class="fw-bold mb-2">Sertifikasi & Portofolio</h5>
+              <p class="text-muted small m-0">Setiap kontribusi dihargai dengan sertifikat resmi untuk mendukung karir Anda.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-4 bg-white rounded-4 border border-light h-100 shadow-sm">
+              <i class="bi bi-people-fill text-info display-5 mb-3 d-block"></i>
+              <h5 class="fw-bold mb-2">Komunitas Solid</h5>
+              <p class="text-muted small m-0">Bergabung dengan relawan nusantara lintas provinsi untuk berkolaborasi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION USER B: VOLUNTEER EVENTS -->
+    <div id="section-events" class="container py-5 section-content hidden-view">
+      <div class="d-flex justify-content-between align-items-center mb-5 flex-wrap gap-3">
+        <div>
+          <h2 class="fw-bold text-dark m-0" style="font-family: 'Playfair Display', serif;">Volunteer Nusantara Events</h2>
+          <p class="text-muted m-0 small">Katalog program aktif yang bersumber langsung dari Google Spreadsheet</p>
+        </div>
+        <button class="btn btn-outline-primary d-flex align-items-center gap-2 rounded-pill px-4" onclick="loadEventsData()">
+          <i class="bi bi-arrow-clockwise"></i> Segarkan Data
+        </button>
+      </div>
+
+      <div id="eventsLoader" class="text-center py-5">
+        <div class="spinner-border text-primary mb-3" role="status"></div>
+        <p class="text-muted small">Menghubungkan ke Google Apps Script Database...</p>
+      </div>
+
+      <div id="eventsGrid" class="row g-4 hidden-view"></div>
+    </div>
+
+    <!-- SECTION USER C: STATUS PENDAFTARAN -->
+    <div id="section-my-applications" class="container py-5 section-content hidden-view">
+      <h2 class="fw-bold text-dark mb-2" style="font-family: 'Playfair Display', serif;">Status Pendaftaran Saya</h2>
+      <p class="text-muted mb-4 small">Lacak proses aplikasi volunteer yang telah Anda daftarkan</p>
+      
+      <div id="myAppsLoader" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+      </div>
+
+      <div class="table-responsive bg-white p-3 border rounded-3 shadow-sm hidden-view" id="myAppsTableContainer">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>ID Registrasi</th>
+              <th>Nama Program Event</th>
+              <th>Tanggal Daftar</th>
+              <th>Status Kelayakan</th>
+            </tr>
+          </thead>
+          <tbody id="myAppsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SECTION USER D: ABOUT US -->
+    <div id="section-about" class="container py-5 section-content hidden-view">
+      <div class="row align-items-center g-5">
+        <div class="col-md-6">
+          <span class="text-primary fw-bold text-uppercase tracking-wider small">Siapa Kami?</span>
+          <h2 class="display-5 fw-bold text-dark mt-2 mb-4" style="font-family: 'Playfair Display', serif;">Menyambung Ketulusan Menjadi Dampak Nyata</h2>
+          <p class="text-secondary leading-relaxed">Voluntra adalah platform penghubung kegiatan sosial sukarela terkemuka di tanah air. Kami mengintegrasikan kebutuhan program pengabdian organisasi dengan semangat luar biasa dari para relawan muda tanah air.</p>
+        </div>
+        <div class="col-md-6">
+          <div class="p-5 bg-white rounded-4 shadow-sm border border-light">
+            <h5 class="fw-bold mb-3"><i class="bi bi-geo-alt-fill text-danger"></i> Kantor Pusat</h5>
+            <p class="text-muted">Gedung Nusantara Muda, Blok B-4<br>Kawasan Kreatif Pemuda, Menteng, Jakarta Pusat</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== VIEW 3: PORTAL ADMIN DASHBOARD ==================== -->
+  <div id="adminDashboard" class="hidden-view">
+    
+    <div class="admin-bar">
+      <div class="container d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-shield-lock-fill text-warning"></i> <strong>Voluntra Admin Command Center</strong></span>
+        <span id="adminSessionEmail">admin@voluntra.com</span>
+      </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-voluntra sticky-top shadow-sm">
+      <div class="container">
+        <a class="navbar-brand-custom text-decoration-none" href="#">
+          <i class="bi bi-kanban text-primary"></i> Voluntra Control Panel
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="adminNavbarNav">
+          <ul class="navbar-nav gap-2">
+            <li class="nav-item"><a class="nav-link nav-link-custom" id="nav-admin-dashboard" href="#" onclick="switchAdminMenu('overview')">Overview & Stats</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom active" id="nav-admin-events" href="#" onclick="switchAdminMenu('manage-events')">Kelola Lowongan Event</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" id="nav-admin-registrations" href="#" onclick="switchAdminMenu('manage-registrations')">Persetujuan Pendaftaran</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom text-danger" href="#" onclick="handleLogout()"><i class="bi bi-box-arrow-right"></i> Keluar</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- SECTION ADMIN A: OVERVIEW STATS -->
+    <div id="admin-section-overview" class="container py-5 admin-section-content hidden-view">
+      <h3 class="fw-bold mb-4">Statistik Real-time Sistem</h3>
+      <div class="row g-4 mb-5">
+        <div class="col-md-4">
+          <div class="admin-card-stats d-flex align-items-center gap-3">
+            <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-3"><i class="bi bi-people display-6"></i></div>
+            <div>
+              <div class="text-muted small uppercase">Total Pengguna Terdaftar</div>
+              <h2 class="fw-bold m-0" id="statUsers">0</h2>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="admin-card-stats d-flex align-items-center gap-3">
+            <div class="bg-success bg-opacity-10 text-success p-3 rounded-3"><i class="bi bi-calendar-event display-6"></i></div>
+            <div>
+              <div class="text-muted small">Total Lowongan Aktif</div>
+              <h2 class="fw-bold m-0" id="statEvents">0</h2>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="admin-card-stats d-flex align-items-center gap-3">
+            <div class="bg-warning bg-opacity-10 text-warning p-3 rounded-3"><i class="bi bi-envelope-open display-6"></i></div>
+            <div>
+              <div class="text-muted small">Total Aplikasi Lamaran</div>
+              <h2 class="fw-bold m-0" id="statApplications">0</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-5 bg-white rounded-4 border">
+        <h4>Selamat Datang di Portal Admin,</h4>
+        <p class="text-muted m-0">Gunakan menu di atas untuk memantau pendaftaran relawan nusantara, memproses kelayakan lamaran, serta menambahkan atau menghapus event sosial secara langsung yang tersinkronisasi ke Google Spreadsheet.</p>
+      </div>
+    </div>
+
+    <!-- SECTION ADMIN B: MANAGE EVENTS -->
+    <div id="admin-section-manage-events" class="container py-5 admin-section-content">
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+          <h3 class="fw-bold m-0">Kelola Lowongan Kegiatan</h3>
+          <p class="text-muted small m-0">Tambahkan atau hapus kegiatan volunteer langsung dari sini</p>
+        </div>
+        <!-- FITUR TERSELESAIKAN: Ditambahkan pemicu modal otomatis Bootstrap disini -->
+        <button class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#addEventModal" onclick="clearAddEventForm()">
+          <i class="bi bi-plus-circle"></i> Tambah Event Baru
+        </button>
+      </div>
+
+      <div id="adminEventsLoader" class="text-center py-4">
+        <div class="spinner-border text-primary"></div>
+      </div>
+
+      <div id="adminEventsContainer" class="row g-3 hidden-view"></div>
+    </div>
+
+    <!-- SECTION ADMIN C: MANAGE REGISTRATIONS -->
+    <div id="admin-section-manage-registrations" class="container py-5 admin-section-content hidden-view">
+      <h3 class="fw-bold mb-2">Persetujuan Kelayakan Relawan</h3>
+      <p class="text-muted mb-4 small">Setujui atau tolak pengajuan lamaran volunteer yang masuk</p>
+
+      <div id="adminRegsLoader" class="text-center py-4">
+        <div class="spinner-border text-primary"></div>
+      </div>
+
+      <div class="table-responsive bg-white border rounded-3 p-3 shadow-sm hidden-view" id="adminRegsTableContainer">
+        <table class="table table-hover align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Relawan & Kontak</th>
+              <th>Nama Kegiatan</th>
+              <th>Motivasi / Alasan</th>
+              <th>Status</th>
+              <th>Aksi Tindakan</th>
+            </tr>
+          </thead>
+          <tbody id="adminRegsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- ==================== MODAL USER: PENDAFTARAN EVENT LANJUTAN ==================== -->
+  <div class="modal fade" id="applyEventModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header bg-primary text-white rounded-top-4 py-3">
+          <h5 class="modal-title fw-bold" id="applyModalTitle">Formulir Komitmen Pendaftaran</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form onsubmit="submitApplication(event)">
+          <div class="modal-body p-4">
+            <input type="hidden" id="applyEventName">
+            <div class="mb-3">
+              <label class="form-label text-muted small fw-bold">Program Kegiatan Yang Dipilih</label>
+              <input type="text" id="applyEventNameDisplay" class="form-control bg-light fw-bold text-dark border-0" readonly>
+            </div>
+            <div class="mb-3">
+              <label class="form-label text-muted small fw-bold">Alamat Email Anda</label>
+              <input type="text" id="applyUserEmail" class="form-control bg-light border-0" readonly>
+            </div>
+            <div class="mb-3">
+              <label class="form-label text-muted small fw-bold">Nomor Telepon Kontak</label>
+              <input type="text" id="applyUserPhone" class="form-control bg-light border-0" readonly>
+            </div>
+            <div class="mb-3">
+              <label class="form-label text-dark fw-bold">Mengapa Anda Tertarik Mengikuti Program Ini? (Motivasi)</label>
+              <textarea id="applyMotivation" class="form-control" rows="4" placeholder="Tuliskan komitmen, pengalaman, atau ketertarikan Anda untuk mempermudah Admin menyetujui lamaran Anda..." required></textarea>
+            </div>
+            <div id="applyAlert"></div>
+          </div>
+          <div class="modal-footer border-0 p-3 bg-light rounded-bottom-4">
+            <button type="button" class="btn btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-success rounded-pill px-4" id="btnSubmitApplySpinner">Kirim Aplikasi Sekarang</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== MODAL ADMIN: TAMBAH EVENT BARU ==================== -->
+  <div class="modal fade" id="addEventModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header bg-dark text-white rounded-top-4 py-3">
+          <h5 class="modal-title fw-bold">Buat Katalog Kegiatan Baru</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form onsubmit="submitNewEvent(event)">
+          <div class="modal-body p-4">
+            <div class="mb-2">
+              <label class="form-label small fw-bold text-muted">Judul Kegiatan</label>
+              <input type="text" id="addEventTitle" class="form-control" placeholder="Contoh: Ekspedisi Mengajar" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label small fw-bold text-muted">Deskripsi Kegiatan</label>
+              <textarea id="addEventDesc" class="form-control" rows="3" placeholder="Tulis rincian program kerja..." required></textarea>
+            </div>
+            <div class="mb-2">
+              <label class="form-label small fw-bold text-muted">Posisi Bidang Dibutuhkan</label>
+              <input type="text" id="addEventPosition" class="form-control" placeholder="Contoh: Media & Publikasi" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label small fw-bold text-muted">Sistem Gaji / Imbalan Kompensasi</label>
+              <input type="text" id="addEventCompensation" class="form-control" placeholder="Contoh: Sertifikat & Uang Saku Sesuai Kinerja" required>
+            </div>
+            <div class="row">
+              <div class="col-6 mb-2">
+                <label class="form-label small fw-bold text-muted">Kategori</label>
+                <select id="addEventCategory" class="form-select">
+                  <option value="Pendidikan">Pendidikan</option>
+                  <option value="Lingkungan">Lingkungan</option>
+                  <option value="Kesehatan">Kesehatan</option>
+                  <option value="Kebencanaan">Kebencanaan</option>
+                </select>
+              </div>
+              <div class="col-6 mb-2">
+                <label class="form-label small fw-bold text-muted">Lokasi Penempatan</label>
+                <input type="text" id="addEventLocation" class="form-control" placeholder="Contoh: Lombok" required>
+              </div>
+            </div>
+            <div id="addEventAlert" class="mt-3"></div>
+          </div>
+          <div class="modal-footer border-0 bg-light rounded-bottom-4">
+            <button type="button" class="btn btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Tutup</button>
+            <button type="submit" class="btn btn-primary rounded-pill px-4" id="btnSaveEventSpinner">Simpan & Publikasikan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== LOGIKA JAVASCRIPT SISTEM VOLUNTRA ==================== -->
+  <script>
+    let activeUserSession = null;
+
+    function toggleAuthView(view) {
+      const loginCard = document.getElementById('loginFormCard');
+      const registerCard = document.getElementById('registerFormCard');
+      
+      if (view === 'login') {
+        loginCard.classList.remove('hidden-view');
+        registerCard.classList.add('hidden-view');
+      } else {
+        loginCard.classList.add('hidden-view');
+        registerCard.classList.remove('hidden-view');
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('btnLoginSpinner');
+      
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status"></span> Masuk...';
+
+      google.script.run
+        .withSuccessHandler(function(response) {
+          btn.disabled = false;
+          btn.innerText = 'Masuk Sekarang';
+          
+          if (response.success) {
+            activeUserSession = response.user;
+            document.getElementById('authContainer').classList.add('hidden-view');
+            
+            if (activeUserSession.role === 'Admin') {
+              document.getElementById('adminDashboard').classList.remove('hidden-view');
+              document.getElementById('adminSessionEmail').innerText = activeUserSession.email;
+              switchAdminMenu('manage-events');
+            } else {
+              document.getElementById('mainDashboard').classList.remove('hidden-view');
+              switchMenu('home');
+            }
+          } else {
+            showAlert('loginAlert', 'danger', response.message);
+          }
+        })
+        .withFailureHandler(function() {
+          btn.disabled = false;
+          btn.innerText = 'Masuk Sekarang';
+          showAlert('loginAlert', 'danger', 'Gagal menghubungkan ke database Google Cloud.');
+        })
+        .loginUser(email, password);
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+      const location = document.getElementById('regLocation').value;
+      const phone = document.getElementById('regPhone').value;
+      const btn = document.getElementById('btnRegisterSpinner');
+
+      if (password.length < 6) {
+        showAlert('registerAlert', 'warning', 'Sandi wajib minimal 6 karakter!');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Mendaftarkan...';
+
+      google.script.run
+        .withSuccessHandler(function(response) {
+          btn.disabled = false;
+          btn.innerText = 'Buat Akun Baru';
+          if (response.success) {
+            showAlert('loginAlert', 'success', response.message);
+            toggleAuthView('login');
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regPassword').value = '';
+            document.getElementById('regLocation').value = '';
+            document.getElementById('regPhone').value = '';
+          } else {
+            showAlert('registerAlert', 'danger', response.message);
+          }
+        })
+        .withFailureHandler(function() {
+          btn.disabled = false;
+          btn.innerText = 'Buat Akun Baru';
+          showAlert('registerAlert', 'danger', 'Gagal memproses pendaftaran baru.');
+        })
+        .registerUser(email, password, location, phone);
+    }
+
+    function switchMenu(menuId) {
+      document.querySelectorAll('.section-content').forEach(section => {
+        section.classList.add('hidden-view');
+      });
+      document.querySelectorAll('.nav-link-custom').forEach(link => {
+        link.classList.remove('active');
+      });
+
+      if (menuId === 'home') {
+        document.getElementById('section-home').classList.remove('hidden-view');
+        document.getElementById('nav-home').classList.add('active');
+      } else if (menuId === 'events') {
+        document.getElementById('section-events').classList.remove('hidden-view');
+        document.getElementById('nav-events').classList.add('active');
+        loadEventsData();
+      } else if (menuId === 'my-applications') {
+        document.getElementById('section-my-applications').classList.remove('hidden-view');
+        document.getElementById('nav-my-applications').classList.add('active');
+        loadMyApplications();
+      } else if (menuId === 'about') {
+        document.getElementById('section-about').classList.remove('hidden-view');
+        document.getElementById('nav-about').classList.add('active');
+      }
+    }
+
+    function loadEventsData() {
+      const grid = document.getElementById('eventsGrid');
+      const loader = document.getElementById('eventsLoader');
+
+      grid.classList.add('hidden-view');
+      loader.classList.remove('hidden-view');
+
+      google.script.run
+        .withSuccessHandler(function(events) {
+          loader.classList.add('hidden-view');
+          grid.innerHTML = ''; 
+
+          if(events.length === 0) {
+            grid.innerHTML = `
+              <div class="col-12 text-center py-5">
+                <i class="bi bi-clipboard2-minus text-muted display-3"></i>
+                <p class="text-secondary fw-semibold">Belum ada lowongan aktif.</p>
+              </div>`;
+            grid.classList.remove('hidden-view');
+            return;
+          }
+
+          events.forEach(function(item) {
+            // Mengamankan string judul dari tanda kutip satu agar onclick tidak patah saat parsing data
+            const cleanTitle = item.title.replace(/'/g, "\\'");
+            
+            const cardHTML = `
+              <div class="col-12 col-md-6 col-lg-4">
+                <div class="event-card-wrapper p-4 d-flex flex-column h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge-teal-light">${item.category}</span>
+                    <span class="text-secondary small fw-bold"><i class="bi bi-geo-alt-fill text-danger"></i> ${item.location}</span>
+                  </div>
+                  <h4 class="fw-bold text-dark mb-3" style="font-size: 19px; line-height: 1.4;">${item.title}</h4>
+                  <p class="text-muted small flex-grow-1" style="line-height: 1.6;">${item.description}</p>
+                  <hr class="text-slate my-3 opacity-25">
+                  <div class="row mb-4">
+                    <div class="col-6">
+                      <div class="info-label">Posisi Bidang</div>
+                      <div class="info-value text-truncate"><i class="bi bi-person-workspace text-primary"></i> ${item.position}</div>
+                    </div>
+                    <div class="col-6">
+                      <div class="info-label">Kompensasi / Imbalan</div>
+                      <div class="info-value text-truncate text-success"><i class="bi bi-gift-fill"></i> ${item.compensation}</div>
+                    </div>
+                  </div>
+                  <!-- FITUR TERSELESAIKAN: Fungsi onclick sekarang mengirimkan judul unik dari event card masing-masing -->
+                  <button class="btn btn-primary rounded-pill w-100 py-2.5 fw-bold" onclick="openApplyModal('${cleanTitle}')">
+                    Daftar & Ikuti Program <i class="bi bi-arrow-right-short"></i>
+                  </button>
+                </div>
+              </div>
+            `;
+            grid.insertAdjacentHTML('beforeend', cardHTML);
+          });
+          grid.classList.remove('hidden-view');
+        })
+        .withFailureHandler(function() {
+          loader.classList.add('hidden-view');
+          grid.innerHTML = '<div class="col-12 text-center text-danger"><p>Gagal mengambil data dari Google Sheets.</p></div>';
+          grid.classList.remove('hidden-view');
+        })
+        .getEventsData();
+    }
+
+    function openApplyModal(eventTitle) {
+      if (!activeUserSession) {
+        alert("Sesi Anda berakhir, silakan masuk log kembali.");
+        handleLogout();
+        return;
+      }
+      
+      document.getElementById('applyEventName').value = eventTitle;
+      document.getElementById('applyEventNameDisplay').value = eventTitle;
+      document.getElementById('applyUserEmail').value = activeUserSession.email;
+      
+      // FITUR TERSELESAIKAN: Menangkap dinamis phone dari database sesi aktif akun saat ini (bukan hardcoded contoh lagi)
+      document.getElementById('applyUserPhone').value = activeUserSession.phone || "Tidak Ada Kontak";
+      document.getElementById('applyMotivation').value = '';
+      document.getElementById('applyAlert').innerHTML = '';
+      
+      const modal = new bootstrap.Modal(document.getElementById('applyEventModal'));
+      modal.show();
+    }
+
+    function submitApplication(e) {
+      e.preventDefault();
+      const title = document.getElementById('applyEventName').value;
+      const email = document.getElementById('applyUserEmail').value;
+      const phone = document.getElementById('applyUserPhone').value;
+      const motivation = document.getElementById('applyMotivation').value;
+      const btn = document.getElementById('btnSubmitApplySpinner');
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Mengirim...';
+
+      google.script.run
+        .withSuccessHandler(function(response) {
+          btn.disabled = false;
+          btn.innerText = 'Kirim Aplikasi Sekarang';
+          if (response.success) {
+            showAlert('applyAlert', 'success', response.message);
+            setTimeout(() => {
+              bootstrap.Modal.getInstance(document.getElementById('applyEventModal')).hide();
+            }, 2000);
+          } else {
+            showAlert('applyAlert', 'danger', response.message);
+          }
+        })
+        .withFailureHandler(function() {
+          btn.disabled = false;
+          btn.innerText = 'Kirim Aplikasi Sekarang';
+          showAlert('applyAlert', 'danger', 'Gagal memproses pendaftaran.');
+        })
+        .applyToEvent(title, email, phone, motivation);
+    }
+
+    function loadMyApplications() {
+      const container = document.getElementById('myAppsTableContainer');
+      const loader = document.getElementById('myAppsLoader');
+      const tbody = document.getElementById('myAppsBody');
+
+      container.classList.add('hidden-view');
+      loader.classList.remove('hidden-view');
+
+      google.script.run
+        .withSuccessHandler(function(data) {
+          loader.classList.add('hidden-view');
+          tbody.innerHTML = '';
+
+          if (data.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" class="text-center py-4 text-muted">Anda belum mendaftar di kegiatan manapun.</td></tr>';
+          } else {
+            data.forEach(function(row) {
+              let statusClass = 'bg-pending';
+              if (row.status === 'Approved') statusClass = 'bg-approved';
+              if (row.status === 'Rejected') statusClass = 'bg-rejected';
+
+              const tr = `
+                <tr>
+                  <td><strong class="text-primary">${row.id}</strong></td>
+                  <td>${row.eventTitle}</td>
+                  <td>${row.timestamp}</td>
+                  <td><span class="admin-badge-status ${statusClass}">${row.status}</span></td>
+                </tr>
+              `;
+              tbody.insertAdjacentHTML('beforeend', tr);
+            });
+          }
+          container.classList.remove('hidden-view');
+        })
+        .withFailureHandler(function() {
+          loader.classList.add('hidden-view');
+        })
+        .getUserRegistrations(activeUserSession.email);
+    }
+
+    function switchAdminMenu(menuId) {
+      document.querySelectorAll('.admin-section-content').forEach(section => {
+        section.classList.add('hidden-view');
+      });
+      document.querySelectorAll('#adminDashboard .nav-link-custom').forEach(link => {
+        link.classList.remove('active');
+      });
+
+      if (menuId === 'overview') {
+        document.getElementById('admin-section-overview').classList.remove('hidden-view');
+        document.getElementById('nav-admin-dashboard').classList.add('active');
+        loadAdminStats();
+      } else if (menuId === 'manage-events') {
+        document.getElementById('admin-section-manage-events').classList.remove('hidden-view');
+        document.getElementById('nav-admin-events').classList.add('active');
+        loadAdminEvents();
+      } else if (menuId === 'manage-registrations') {
+        document.getElementById('admin-section-manage-registrations').classList.remove('hidden-view');
+        document.getElementById('nav-admin-registrations').classList.add('active');
+        loadAdminRegistrations();
+      }
+    }
+
+    function loadAdminStats() {
+      google.script.run
+        .withSuccessHandler(function(stats) {
+          document.getElementById('statUsers').innerText = stats.totalUsers;
+          document.getElementById('statEvents').innerText = stats.totalEvents;
+          document.getElementById('statApplications').innerText = stats.totalApplications;
+        })
+        .getAdminStats();
+    }
+
+    function loadAdminEvents() {
+      const container = document.getElementById('adminEventsContainer');
+      const loader = document.getElementById('adminEventsLoader');
+      
+      container.classList.add('hidden-view');
+      loader.classList.remove('hidden-view');
+
+      google.script.run
+        .withSuccessHandler(function(events) {
+          loader.classList.add('hidden-view');
+          container.innerHTML = '';
+
+          if (events.length === 0) {
+            container.innerHTML = '<div class="col-12 text-center text-muted">Katalog event kosong.</div>';
+          } else {
+            events.forEach(function(item) {
+              const cleanTitle = item.title.replace(/'/g, "\\'");
+              const card = `
+                <div class="col-md-6 col-lg-4">
+                  <div class="p-3 bg-white border rounded-3 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                      <div class="d-flex justify-content-between mb-2">
+                        <span class="badge bg-secondary">${item.category}</span>
+                        <span class="small text-muted"><i class="bi bi-geo-alt"></i> ${item.location}</span>
+                      </div>
+                      <h6 class="fw-bold text-dark">${item.title}</h6>
+                      <p class="small text-muted">${item.description}</p>
+                    </div>
+                    <div class="border-top pt-2 mt-3 d-flex justify-content-end">
+                      <button class="btn btn-sm btn-outline-danger rounded-pill" onclick="deleteEvent('${cleanTitle}')">
+                        <i class="bi bi-trash3"></i> Hapus Kegiatan
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+              container.insertAdjacentHTML('beforeend', card);
+            });
+          }
+          container.classList.remove('hidden-view');
+        })
+        .getEventsData();
+    }
+
+    function clearAddEventForm() {
+      document.getElementById('addEventTitle').value = '';
+      document.getElementById('addEventDesc').value = '';
+      document.getElementById('addEventPosition').value = '';
+      document.getElementById('addEventCompensation').value = '';
+      document.getElementById('addEventLocation').value = '';
+      document.getElementById('addEventAlert').innerHTML = '';
+    }
+
+    function submitNewEvent(e) {
+      e.preventDefault();
+      const title = document.getElementById('addEventTitle').value;
+      const desc = document.getElementById('addEventDesc').value;
+      const pos = document.getElementById('addEventPosition').value;
+      const comp = document.getElementById('addEventCompensation').value;
+      const cat = document.getElementById('addEventCategory').value;
+      const loc = document.getElementById('addEventLocation').value;
+      const btn = document.getElementById('btnSaveEventSpinner');
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Menyimpan...';
+
+      google.script.run
+        .withSuccessHandler(function(response) {
+          btn.disabled = false;
+          btn.innerText = 'Simpan & Publikasikan';
+          if (response.success) {
+            showAlert('addEventAlert', 'success', response.message);
+            clearAddEventForm();
+            loadAdminEvents();
+            setTimeout(() => {
+              bootstrap.Modal.getInstance(document.getElementById('addEventModal')).hide();
+            }, 1500);
+          } else {
+            showAlert('addEventAlert', 'danger', response.message);
+          }
+        })
+        .withFailureHandler(function() {
+          btn.disabled = false;
+          btn.innerText = 'Simpan & Publikasikan';
+          showAlert('addEventAlert', 'danger', 'Gagal memproses pembuatan event baru.');
+        })
+        .createNewEventByAdmin(title, desc, pos, comp, cat, loc);
+    }
+
+    function deleteEvent(title) {
+      if (!confirm("Apakah Anda yakin ingin menghapus permanen kegiatan '" + title + "' dari spreadsheet?")) return;
+      
+      google.script.run
+        .withSuccessHandler(function(response) {
+          alert(response.message);
+          loadAdminEvents();
+        })
+        .deleteEventByAdmin(title);
+    }
+
+    function loadAdminRegistrations() {
+      const container = document.getElementById('adminRegsTableContainer');
+      const loader = document.getElementById('adminRegsLoader');
+      const tbody = document.getElementById('adminRegsBody');
+
+      container.classList.add('hidden-view');
+      loader.classList.remove('hidden-view');
+
+      google.script.run
+        .withSuccessHandler(function(list) {
+          loader.classList.add('hidden-view');
+          tbody.innerHTML = '';
+
+          if (list.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">Belum ada aplikasi pendaftaran masuk.</td></tr>';
+          } else {
+            list.forEach(function(row) {
+              let statusClass = 'bg-pending';
+              if (row.status === 'Approved') statusClass = 'bg-approved';
+              if (row.status === 'Rejected') statusClass = 'bg-rejected';
+
+              const tr = `
+                <tr>
+                  <td><strong class="text-primary">${row.id}</strong></td>
+                  <td>
+                    <div class="fw-bold text-dark">${row.userEmail}</div>
+                    <div class="small text-muted"><i class="bi bi-telephone"></i> ${row.userPhone}</div>
+                  </td>
+                  <td><span class="fw-bold">${row.eventTitle}</span></td>
+                  <td><p class="small text-secondary mb-0" style="max-width:300px; overflow-wrap:break-word;">${row.motivation}</p></td>
+                  <td><span class="admin-badge-status ${statusClass}">${row.status}</span></td>
+                  <td>
+                    <div class="d-flex gap-1">
+                      <button class="btn btn-sm btn-success rounded-pill" onclick="changeRegStatus(${row.rowIndex}, 'Approved')"><i class="bi bi-check-circle"></i> Setujui</button>
+                      <button class="btn btn-sm btn-danger rounded-pill" onclick="changeRegStatus(${row.rowIndex}, 'Rejected')"><i class="bi bi-x-circle"></i> Tolak</button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+              tbody.insertAdjacentHTML('beforeend', tr);
+            });
+          }
+          container.classList.remove('hidden-view');
+        })
+        .withFailureHandler(function() {
+          loader.classList.add('hidden-view');
+        })
+        .getAllRegistrationsForAdmin();
+    }
+
+    function changeRegStatus(rowIndex, newStatus) {
+      google.script.run
+        .withSuccessHandler(function(response) {
+          loadAdminRegistrations();
+        })
+        .updateRegistrationStatusByAdmin(rowIndex, newStatus);
+    }
+
+    function handleLogout() {
+      activeUserSession = null;
+      document.getElementById('loginEmail').value = '';
+      document.getElementById('loginPassword').value = '';
+      
+      document.getElementById('mainDashboard').classList.add('hidden-view');
+      document.getElementById('adminDashboard').classList.add('hidden-view');
+      document.getElementById('authContainer').classList.remove('hidden-view');
+      toggleAuthView('login');
+    }
+
+    function showAlert(elementId, type, message) {
+      const alertBox = document.getElementById(elementId);
+      alertBox.innerHTML = `
+        <div class="alert alert-${type} alert-dismissible fade show small py-2 px-3 mt-2" role="alert">
+          ${message}
+          <button type="button" class="btn-close p-2" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      `;
+    }
+  </script>
+  <!-- Memuat library Bootstrap JS untuk kontrol interaksi komponen modal -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
